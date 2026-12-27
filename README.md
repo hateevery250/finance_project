@@ -36,7 +36,6 @@ finance_project
 ├── utils
 │   ├── __init__.py
 │   └── text.py                # 统一 jieba 分词函数，训练、回测共用，保证模型加载正常
-├── streamlit_app.py           # Streamlit 前端，多页面可视化展示
 └── README.md
 ```
 
