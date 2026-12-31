@@ -30,8 +30,8 @@ finance_project
 │   └── app.py
 ├── scripts
 │   ├── clean_news.py          # 新闻清洗：去重、过滤短文本、时间校验
-│   ├── train_cls.py           # 情感分类训练：TF-IDF + 逻辑回归，输出 Macro-F1，多数类、随机猜测基线对照实验
-│   └── backtest_fixed.py      # 量化回测：信号滞后对齐、按开盘价成交、计算绩效指标
+│   ├── train_baseline.py           # 情感分类训练：TF-IDF + 逻辑回归，输出 Macro-F1，多数类、随机猜测基线对照实验
+│   └── backtest.py     # 量化回测：信号滞后对齐、按开盘价成交、计算绩效指标
 ├── utils
 │   ├── __init__.py
 │   └── text.py                # 统一 jieba 分词函数，训练、回测共用，保证模型加载正常
@@ -48,9 +48,9 @@ python finddata/fetch_news_ak.py
 # 3. 清洗新闻
 python scripts/clean_news.py
 # 4. 训练情感分类模型 + 对比基线
-python scripts/train_cls.py
+python scripts/train_baseline.py
 # 5. 运行回测
-python scripts/backtest_fixed.py
+python scripts/backtest.py
 # 6. 启动后端（端口 8001，端口占用可以自行修改）
 uvicorn api.main:app --reload --port 8001
 # 7. 启动前端网页
