@@ -56,7 +56,7 @@ python scripts/backtest_fixed.py
 # 6. 启动后端（端口 8001，端口占用可以自行修改）
 uvicorn api.main:app --reload --port 8001
 # 7. 启动前端网页
-streamlit run streamlit_app.py
+streamlit run frontend/app.py
 ```
 
 > 说明：采集脚本只需要运行一次，结果保存为 CSV，避免重复请求被限流。
